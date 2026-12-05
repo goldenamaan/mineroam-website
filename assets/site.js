@@ -1,7 +1,45 @@
 (function(){
   var menu=document.querySelector('[data-menu-toggle]');
   var nav=document.querySelector('[data-nav]');
-  if(menu&&nav){menu.addEventListener('click',function(){var open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close':'Menu';});}
-  function fallbackCopy(value){var a=document.createElement('textarea');a.value=value;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();return ok;}
-  document.querySelectorAll('[data-copy-ip]').forEach(function(button){button.addEventListener('click',function(){var old=button.textContent;var value='play.mineroam.com';var complete=function(ok){button.textContent=ok?'Copied':'Select IP';button.setAttribute('aria-label',ok?'IP copied':'Copy the server address manually');setTimeout(function(){button.textContent=old;button.setAttribute('aria-label','Copy Mineroam server address');},1700);};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(function(){complete(true);}).catch(function(){complete(fallbackCopy(value));});}else{complete(fallbackCopy(value));}});});
+  if (!menu || !nav) return;
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.textContent = open ? 'Close' : 'Menu';
+  }
+  menu.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (event) { if (event.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); menu.focus(); }
+  });
+})();
+/* The icon remains an icon after copying; the live status supplies feedback. */
+(function () {
+  const button = document.querySelector('[data-copy-address]');
+  const address = document.querySelector('#server-address');
+  const status = document.querySelector('#copy-status');
+  if (!button || !address || !status) return;
+  let timer;
+  button.addEventListener('click', async function () {
+    let copied = false;
+    try { await navigator.clipboard.writeText(address.textContent); copied = true; }
+    catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try { copied = document.execCommand('copy'); } catch {}
+      if (copied) selection.removeAllRanges();
+    }
+    button.dataset.copied = String(copied);
+    status.textContent = copied ? 'Copied' : 'Address selected. Copy it manually.';
+    status.classList.toggle('manual', !copied);
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      delete button.dataset.copied;
+      status.textContent = '';
+      status.classList.remove('manual');
+    }, 2600);
+  });
 })();

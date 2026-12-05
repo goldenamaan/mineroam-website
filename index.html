@@ -1,6 +1,74 @@
 <!doctype html>
-
-<html lang="en-GB"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#080d15" name="theme-color"/><meta content="index,follow" name="robots"/><meta content="Discover your next Minecraft server. Mineroam is an in-game Minecraft Java server list. Join play.mineroam.com." name="description"/><meta content="website" property="og:type"/><meta content="Mineroam — Minecraft server list" property="og:title"/><meta content="Discover your next Minecraft server. Mineroam is an in-game Minecraft Java server list. Join play.mineroam.com." property="og:description"/><meta content="https://mineroam.com/assets/mineroam-logo.png" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><link href="https://mineroam.com/" rel="canonical"/><link href="assets/favicon.png" rel="icon" type="image/png"/><link href="assets/site.css" rel="stylesheet"/><script defer="" src="assets/site.js"></script><title>Mineroam — Minecraft server list</title></head><body>
-<header class="header"><div class="container header-inner"><a aria-label="Mineroam home" class="brand" href="index.html"><img alt="Mineroam" height="76" src="assets/mineroam-logo.webp" width="227"/></a><button aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" data-menu-toggle="" type="button">Menu</button><nav aria-label="Main navigation" class="top-nav" data-nav="" id="site-nav"><a aria-current="page" href="index.html">Home</a><a href="docs/index.html">Documentation</a><a href="rules/index.html">Rules</a><a class="nav-join" href="index.html#play">Join the server</a></nav></div></header>
-<main><section class="hero"><div class="container hero-inner"><img alt="" class="hero-orbit" height="430" src="assets/mineroam-globe.webp" width="430"/><div class="hero-content"><div class="eyebrow"><span class="dot"></span>Minecraft Java Edition</div><h1>Discover your next <span>Minecraft server.</span></h1><p class="hero-description">Mineroam is an in-game server list for independently hosted Minecraft servers. Join the lobby, find a server and play.</p><div class="server-ip" id="play"><div class="ip-text"><span class="ip-label">Server address</span><span class="ip-value">play.mineroam.com</span></div><button aria-label="Copy Mineroam server address" class="copy-ip" data-copy-ip="" type="button">Copy IP</button></div><div class="ip-note">Java Edition · 1.20.6 or newer</div></div></div></section><div class="container rules-band"><section aria-labelledby="play-title" class="simple-section"><span class="section-numeral">01 / PLAY</span><h2 id="play-title">Join the lobby</h2><p>Open Minecraft Multiplayer, add <strong>play.mineroam.com</strong> and connect. Open the compass to browse servers and vote. We’re a bit like Minehut, but all the servers listed on Mineroam are independently hosted.</p></section><section aria-labelledby="owners-title" class="simple-section" id="owners"><span class="section-numeral">02 / HOST</span><h2 id="owners-title">Add your server</h2><p>Install Mineroam Link on Paper or Velocity and register your server in game.</p><code>/mineroam register &lt;name&gt; &lt;address[:port]&gt;</code><div><a class="inline-link" href="docs/install/index.html">Read the setup guide ↗</a></div></section></div></main>
-<footer class="footer"><div class="container footer-inner"><span>© 2026 Mineroam · Not affiliated with Mojang Studios or Microsoft.</span><nav aria-label="Footer"><a href="docs/index.html">Documentation</a><a href="rules/index.html">Network rules</a><a href="license/index.html">Licence</a></nav></div></footer></body></html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6fbfe">
+<meta name="description" content="Find independently run Minecraft servers through one lobby. Join Mineroam or learn how to list your own server.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mineroam | Find your next world">
+<meta property="og:description" content="Find independently run Minecraft servers through one lobby.">
+<meta property="og:image" content="https://mineroam.com/assets/mineroam-islands.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mineroam.com/">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
+<title>Mineroam | Find your next world</title>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="Mineroam home"><img src="assets/mineroam-logo.webp" alt="Mineroam" width="562" height="120"></a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>Menu</button>
+    <nav class="top-nav" aria-label="Main navigation" id="site-nav" data-nav>
+      <a href="docs/index.html">Documentation</a>
+      <a href="rules/index.html">Rules</a>
+      <a class="nav-join" href="#play">How to join</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="container home-hero" aria-labelledby="home-title">
+    <div class="home-hero-copy">
+      <h1 id="home-title">Find your<br>next world.</h1>
+      <p>Discover independently run Minecraft servers, all from one lobby.</p>
+      <div class="join-address">
+        <div class="join-line">
+          <code id="server-address">play.mineroam.com</code>
+          <button class="copy-icon" data-copy-address type="button" aria-label="Copy server address" title="Copy server address">
+            <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5V4H6a2 2 0 0 0-2 2v10h1"/></svg>
+            <svg class="icon-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+          </button>
+          <span class="copy-status" id="copy-status" role="status"></span>
+        </div>
+        <p class="join-editions">Java Edition · Bedrock port <strong>19132</strong></p>
+      </div>
+    </div>
+    <div class="home-hero-art" aria-hidden="true"><img src="assets/mineroam-islands.webp" alt="" width="1300" height="870" fetchpriority="high"></div>
+  </section>
+  <div class="container home-paths">
+    <section id="play" class="home-play" aria-labelledby="play-title">
+      <h2 id="play-title">How to join</h2>
+      <dl class="join-steps">
+        <div><dt>Java Edition</dt><dd>Go to Multiplayer → Add Server. Enter <strong>play.mineroam.com</strong>.</dd></div>
+        <div><dt>Bedrock Edition</dt><dd>On devices that let you add a server, enter <strong>play.mineroam.com</strong> and port <strong>19132</strong>.</dd></div>
+      </dl>
+      <p class="play-note">Once you’re in the lobby, open the compass to browse servers. Each listing can have different edition or version requirements.</p>
+    </section>
+    <section id="owners" class="home-owners" aria-labelledby="owner-title">
+      <h2 id="owner-title">Run your own server?</h2>
+      <p>Install Mineroam Link on Paper or Velocity and register your server to add it to the in-game directory.</p>
+      <a class="home-action" href="docs/install/index.html">Read the setup guide <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© 2026 Mineroam · Not affiliated with Mojang Studios or Microsoft.</span>
+    <nav aria-label="Footer"><a href="docs/index.html">Documentation</a><a href="rules/index.html">Network rules</a><a href="license/index.html">Licence</a></nav>
+  </div>
+</footer>
+</body>
+</html>
