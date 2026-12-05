@@ -1,5 +1,4 @@
 MINEROAM LINK | USER GUIDE
-Reviewed against Link 2.3.5
 https://mineroam.com/docs/
 
 Mineroam Link lets independently hosted servers appear in the Mineroam lobby. Start with installation and registration. Bedrock on linked servers and in-game vote rewards are optional.
@@ -12,4 +11,4 @@ Mineroam Link lets independently hosted servers appear in the Mineroam lobby. St
 
 Players can join the lobby at play.mineroam.com. On Bedrock devices that allow external servers, use port 19132. Browse and vote in Minecraft, not on this website.
 
-Reviewed against the Mineroam Link 2.3.5 build. The network rules and plugin licence are separate documents.
+The network rules and plugin licence are separate documents.

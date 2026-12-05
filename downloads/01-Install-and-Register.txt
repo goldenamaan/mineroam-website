@@ -1,5 +1,5 @@
 INSTALL & REGISTER
-Mineroam Link 2.3.5 documentation
+Mineroam Link documentation
 https://mineroam.com/docs/install/
 
 Before you start
@@ -11,7 +11,7 @@ Mineroam Link lists an independently hosted Minecraft server in the Mineroam lob
 -   The game address must be publicly reachable. Use a Java client on 1.20.6 or newer for network transfers. The individual destination still needs to accept that client version.
 -   BungeeCord, Waterfall and Folia are not supported by this guide. Bedrock on linked servers is optional and needs its own setup below.
 
-Start with the Link JAR supplied by Mineroam. The guides cover the 2.3.5 build; they do not promise that every combination of Minecraft client, server and auxiliary plugin has been tested.
+Start with the Link JAR supplied by Mineroam.
 
 Install on Paper
 

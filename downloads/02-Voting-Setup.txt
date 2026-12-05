@@ -1,5 +1,5 @@
 VOTING REWARDS
-Mineroam Link 2.3.5 documentation
+Mineroam Link documentation
 https://mineroam.com/docs/voting/
 
 A listing can receive votes without offering rewards. Players vote in the Mineroam lobby. They can vote for more than one listing, but only once per listing every 24 hours. Link does not replace a local /vote command.

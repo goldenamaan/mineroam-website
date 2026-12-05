@@ -1,5 +1,5 @@
 TROUBLESHOOTING
-Mineroam Link 2.3.5 documentation
+Mineroam Link documentation
 https://mineroam.com/docs/troubleshooting/
 
 Start here

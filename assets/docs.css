@@ -58,3 +58,29 @@
   .docs-page .doc-content { padding:19px 16px; }
   .docs-page .doc-content .command-row { grid-template-columns:1fr; gap:4px; }
 }
+
+/* Use the same inner-page panels for the rules, licence and error page. */
+.site-rules .rules-layout { grid-template-columns:220px minmax(0,1fr); gap:26px; padding:29px 0 50px; }
+.site-rules .rules-sidebar,.docs-page .legal,.site-rules .rules-content {
+  padding:26px 31px; background:#fff; border:1px solid var(--stroke); border-radius:22px;
+}
+.site-rules .rules-sidebar { padding:15px; border-radius:19px; }
+.site-rules .rules-sidebar .sidebar-label { margin:3px 7px 9px; font:600 16px Fredoka,system-ui,sans-serif; letter-spacing:0; }
+.site-rules .rules-sidebar nav { border:0; }
+.site-rules .rules-sidebar nav a { padding:8px 9px; border:0; margin:0; border-radius:9px; }
+.site-rules .rules-sidebar nav a:hover,.site-rules .rules-sidebar nav a:focus-visible { border:0; background:#e0f6ff; }
+.site-rules .rules-sidebar .sidebar-license { display:block; padding:10px 9px 0; margin-top:12px; }
+.site-rules .rules-content { max-width:none; }
+.site-rules .rules-intro { padding-bottom:11px; }
+.site-rules .rule-section:last-child { border-bottom:0; padding-bottom:0; }
+.docs-page .legal { max-width:900px; margin:29px auto 50px; }
+.docs-page .legal > :first-child { margin-top:0; }
+.docs-page .legal :is(p,li),.site-rules .rule-section :is(p,li) { font-size:15px; line-height:1.7; }
+.site-not-found .page-heading .home-action { margin-top:22px; }
+.site-not-found .footer { margin-top:50px; }
+@media(max-width:780px){
+  .site-rules .rules-layout { padding-top:18px; }
+  .site-rules .rules-sidebar { margin-bottom:15px; }
+  .site-rules .rules-content,.docs-page .legal { padding:20px; border-radius:18px; }
+}
+@media(max-width:420px){.site-rules .rules-content,.docs-page .legal { padding:17px 15px; }}

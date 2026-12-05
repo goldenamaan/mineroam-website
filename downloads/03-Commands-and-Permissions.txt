@@ -1,5 +1,5 @@
 COMMANDS AND PERMISSIONS
-Mineroam Link 2.3.5 documentation
+Mineroam Link documentation
 https://mineroam.com/docs/commands/
 
 Use these commands on a linked server. /mr is short for /mineroam. A value in angle brackets is required; square brackets indicate an optional value. Do not type the brackets.
