@@ -1,97 +1,64 @@
-1. INSTALLATION AND REGISTRATION
+INSTALL & REGISTER
+Mineroam Link 2.3.5 documentation
+https://mineroam.com/docs/install/
 
-REQUIREMENTS
-- Paper 1.20.6 or newer with native player transfers, or Velocity with the 3.3
-  transfer API or newer. The same MineroamLink.jar supports both platforms.
-- Java 21 for Paper 1.20.6 and 1.21.x. Follow your server software's runtime
-  requirements for later releases and for Velocity.
-- A public Minecraft game address that players can reach.
-- Online-mode enabled on the Paper server, or on the Velocity proxy.
-- A compatible Java client and destination version for transfers. Use Minecraft
-  Java 1.20.6 or newer as the supported minimum for your players.
+Before you start
 
-This release does not support BungeeCord, Waterfall, Folia or Bedrock/Geyser
-transfers. Velocity is the supported proxy platform; Link uses its native
-transfer API. There is no BungeeCord/Waterfall implementation in this build.
-Link does not translate Minecraft protocol versions.
+Mineroam Link lists an independently hosted Minecraft server in the Mineroam lobby. It does not host your server, change its rules or translate Minecraft versions.
 
-PAPER INSTALLATION
-1. Stop the server and put MineroamLink.jar in plugins/.
-2. In server.properties, set:
-   online-mode=true
-   enable-status=true
-   accepts-transfers=true
-3. Start the server. Check the console for startup errors.
-4. The plugin creates plugins/MineroamLink/, including config.yml and
-   license.txt. Registration details are saved after you register.
-5. Join your server and register as an operator or with
-   mineroam.link.register.
+-   Standalone server: Paper 1.20.6 or newer with native transfers. Use Java 21 for Paper 1.20.6 and 1.21.x; follow Paper’s runtime requirements for later releases.
+-   Proxy network: Velocity with the 3.3 transfer API or newer. The same MineroamLink.jar supports both platforms. Install Link on the proxy, not on each backend. One proxy is one listing.
+-   The game address must be publicly reachable. Use a Java client on 1.20.6 or newer for network transfers. The individual destination still needs to accept that client version.
+-   BungeeCord, Waterfall and Folia are not supported by this guide. Bedrock on linked servers is optional and needs its own setup below.
 
-VELOCITY INSTALLATION
-1. Stop the proxy and put MineroamLink.jar in the proxy's plugins/ folder.
-2. In velocity.toml, enable online-mode and set accepts-transfers=true under
-   the [advanced] section. Restart the proxy after changing these settings.
-3. Link creates config.json, registration.json when registering, and license.txt
-   in its proxy plugin data folder. It uses JSON on Velocity, not config.yml.
-4. Give the registering player mineroam.link.register through your proxy
-   permission provider, such as LuckPerms installed on Velocity.
-5. Join through the proxy and register the proxy's PUBLIC game address.
+Start with the Link JAR supplied by Mineroam. The guides cover the 2.3.5 build; they do not promise that every combination of Minecraft client, server and auxiliary plugin has been tested.
 
-Install Link on the proxy only for a Velocity network. One proxy is one listing;
-backend server switches do not create extra listings. Keep your existing secure
-proxy forwarding setup. Do not enable backend online-mode merely because the
-standalone Paper instructions say online-mode=true; the proxy authenticates
-players in a properly configured Velocity network.
+Install on Paper
 
-REGISTER YOUR SERVER
-Run this in game on the server or proxy being registered:
-  /mineroam register <name> <address[:port]>
+1.  Stop the server and put MineroamLink.jar in plugins/.
 
-Examples:
-  /mineroam register MySurvival play.example.com
-  /mineroam register MySurvival play.example.com:25570
+2.  In server.properties, set:
 
-If you leave out the game port, 25565 is used. Use the actual numeric public game
-port if your host allocated another one, even if a custom DNS address normally
-lets players connect without typing it. Enter an address, not an https:// URL.
-Use the public player address, not localhost, a private network address or a
-NuVotifier port. Names contain 1–32 letters, numbers, underscores or hyphens and
-are normalised to lower case. Names and game endpoints must be available.
+        online-mode=true
+        enable-status=true
+        accepts-transfers=true
 
-Check:
-  /mineroam status
+3.  Start the server. Check that MineroamLink loads without errors. Its data directory, plugins/MineroamLink/, contains config.yml and the bundled license.txt.
 
-Registration is automatic once its checks pass while registrations are open.
-A saved local file alone does not mean the listing is connected. Link checks its
-registration with Mineroam and reports restrictions or recovery instructions.
-It may briefly add a verification marker to the status MOTD during setup. Keep
-status enabled and make sure a MOTD plugin is not removing that marker.
+4.  Join in game as an operator or with mineroam.link.register, then register below.
 
-By registering a server you agree to the Mineroam Network Rules:
-  https://goldenamaan.github.io/mineroam-website/rules
+Install on Velocity
 
-WHEN REGISTRATIONS ARE PAUSED
-Mineroam displays its current registration message. Wait for registration to
-reopen, or ask Mineroam staff about a registration grant. If staff give your
-player account a grant code, use:
-  /mineroam register <name> <address[:port]> <grant-code>
+1.  Stop the proxy and put MineroamLink.jar in the proxy’s plugins/ folder.
+2.  In velocity.toml, use online-mode = true at the top level and accepts-transfers = true under [advanced]. Keep your existing secure backend forwarding settings. Do not apply the standalone Paper online-mode instruction to Velocity backends.
+3.  Start the proxy. Link uses config.json and writes license.txt inside its proxy plugin data folder.
+4.  Grant mineroam.link.register on the proxy, join through it and register the proxy’s public game address.
 
-You still need local mineroam.link.register permission. The code is bound to
-your player account. Keep it private and only enter it on a server you trust;
-server operators can inspect commands run on their own server. A failed check
-does not use the grant. A successful new listing or claim of a reserved listing
-uses it once. A grant does not override bans, name/IP blocks or ownership checks,
-and does not give ongoing listing-edit permissions. Local Link permissions
-continue to control editing. Staff can revoke or replace unused grants.
+Register your listing
 
-NETWORK ACCESS
-Your game port must already be reachable publicly. Link initiates its Mineroam
-connection; you do not need an additional inbound port just to install Link.
-If your host filters outgoing traffic, ask them to allow the official Mineroam
-connection. Optional NuVotifier rewards require their own reachable TCP port.
+Run this in game:
 
-When offline, disconnected, in maintenance or restricted, a listing may be
-hidden from the browser. Link reconnects automatically after temporary outages.
-A listing offline continuously for a year can expire. A successful reconnection
-resets that offline period. If it expires, follow the recovery instructions;
-your previous name is not guaranteed to remain available.
+    /mineroam register <name> <address[:port]>
+
+For example, /mineroam register MySurvival play.example.com:25570. Names use 1 to 32 letters, numbers, underscores or hyphens and are stored in lowercase. Link defaults to port 25565 if you omit it. Use the actual external game port if your host assigned a different one, even if an SRV record normally lets players omit it. Do not enter an HTTPS URL, a private address or the voting port.
+
+Run /mineroam status to confirm the connection. If needed, run /mineroam doctor for setup checks. A saved local file does not mean the listing is live. Keep the status response available during registration so the network can verify your game address. By registering, you agree to the network rules.
+
+If registration is paused
+
+Follow the message shown in game. If Mineroam staff give your player account a one-use registration grant, append it to your usual command:
+
+    /mineroam register <name> <address[:port]> <grant-code>
+
+Run it from the account the grant was issued to, with your normal local registration permission. A failed check does not consume the grant; a successful registration or claim of a reserved listing uses it once. Codes do not override restrictions or give ongoing permissions. Keep the code private and only enter it on a server you trust.
+
+Optional Bedrock support
+
+Once your Java listing is connected, see the Bedrock setup guide. Normally Mineroam detects your endpoint automatically.
+https://mineroam.com/docs/bedrock/
+
+After you connect
+
+Link connects out to Mineroam. You do not need another inbound port just for Link; the public game port and any optional Geyser or NuVotifier ports are separate. If Link is blocked from reaching Mineroam, ask your host to check outbound connectivity.
+
+Use commands and permissions to change your description, select categories or temporarily hide the listing. If Link disconnects, it retries automatically. A listing that stays offline for a year can expire; brief reconnection resets the offline period. Read troubleshooting before changing registration files. Vote rewards are optional.

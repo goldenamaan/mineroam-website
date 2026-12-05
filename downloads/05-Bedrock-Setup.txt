@@ -1,0 +1,15 @@
+BEDROCK SETUP
+Mineroam Link 2.3.5 documentation
+https://mineroam.com/docs/bedrock/
+
+Bedrock transfers on a linked listing are optional. Normally you do not need to type in an IP address or port: Mineroam detects the public address and Geyser port when you enable Bedrock. Enter them manually only if automatic setup cannot verify the endpoint.
+
+Check Floodgate username-prefix is just a dot (.). Leave it alone if it already matches. Use Floodgate authentication in Geyser and follow the web guide for NetherNet and port setup.
+
+/mineroam bedrock enable
+/mineroam bedrock status
+
+Manual fallback only:
+/mineroam bedrock enable <public-host:port>
+
+Join your Geyser endpoint directly with a Bedrock client, then test a transfer from play.mineroam.com:19132. Use /mineroam bedrock verify to recheck, or /mineroam bedrock disable to turn off Bedrock for the listing.

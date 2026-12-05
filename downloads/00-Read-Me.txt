@@ -1,23 +1,15 @@
-MINEROAM LINK — USER GUIDE
-Version 2.1.14 | 3 November 2026
+MINEROAM LINK | USER GUIDE
+Reviewed against Link 2.3.5
+https://mineroam.com/docs/
 
-Mineroam is an in-game Minecraft server list with server discovery and voting.
-Servers are hosted by their own owners. Link adds your server to Mineroam so
-players can find it, vote for it and join it from the Mineroam lobby.
+Mineroam Link lets independently hosted servers appear in the Mineroam lobby. Start with installation and registration. Bedrock on linked servers and in-game vote rewards are optional.
 
-The server browser is in the lobby at play.mineroam.com. On a linked server,
-players can use /mineroam to return there or /mineroam join <server> to travel
-directly to another available listing. Your server remains independently run.
+-   Install and register
+-   Set up Bedrock for your listing
+-   Set up optional voting rewards
+-   Commands and permissions
+-   Troubleshoot setup, transfers or voting
 
-CONTENTS
-1. Installation and registration
-2. Optional vote rewards
-3. Commands and permissions
-4. Troubleshooting and updates
+Players can join the lobby at play.mineroam.com. On Bedrock devices that allow external servers, use port 19132. Browse and vote in Minecraft, not on this website.
 
-Read the installation guide first. Vote rewards are optional: a registered
-listing can receive votes without NuVotifier or a rewards plugin.
-
-This guide describes the supplied 2.1.14 build. Newer Minecraft releases should
-be checked before a production upgrade; it is not a claim that every version
-has been tested with live players.
+Reviewed against the Mineroam Link 2.3.5 build. The network rules and plugin licence are separate documents.
