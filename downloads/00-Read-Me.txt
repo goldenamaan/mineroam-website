@@ -11,4 +11,4 @@ Mineroam Link lets independently hosted servers appear in the Mineroam lobby. St
 
 Players can join the lobby at play.mineroam.com. On Bedrock devices that allow external servers, use port 19132. Browse and vote in Minecraft, not on this website.
 
-The network rules and plugin licence are separate documents.
+The Network Rules and the Mineroam Link Terms of Use are separate documents.
