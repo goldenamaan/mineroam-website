@@ -207,3 +207,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #126c95;outline-offset:3p
 @media(max-width:780px){.header{height:67px}.brand img{width:150px}.top-nav{top:66px;background:white;border-color:var(--stroke)}.home-paths{grid-template-columns:1fr;gap:15px}.home-paths h2{font-size:29px}}
 @media(max-width:620px){.container{width:calc(100% - 32px)}.home-hero{margin-top:15px;display:block;border-radius:23px;min-height:0}.home-hero-copy{padding:24px 20px 2px}.home-hero h1{font-size:clamp(42px,13.6vw,54px);margin:0 0 11px}.home-hero p{font-size:14px;max-width:268px}.join-address{margin-top:9px}.join-line code{font-size:17px}.home-hero p.join-editions{font-size:12px}.home-hero-art{position:relative;inset:auto;aspect-ratio:1.68;margin-top:4px}.home-hero-art::before{inset:0 0 83% 0;background:linear-gradient(#bcefff,transparent)}.home-paths{padding:15px 0 26px}.home-play{padding:10px 1px}.home-owners{padding:20px}.join-steps{gap:12px}}
 @media(max-width:350px){.join-steps{grid-template-columns:1fr}}
+
+/* Homepage FAQ */
+.home-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,68px);padding:28px 4px 54px;border-top:1px solid var(--stroke);scroll-margin-top:18px}
+.home-faq h2{margin:4px 0 0;font:600 clamp(29px,3vw,38px)/1.05 Fredoka,system-ui,sans-serif;letter-spacing:-.018em}
+.faq-list{display:grid;gap:8px;min-width:0}
+.faq-list details{border:1px solid var(--stroke);border-radius:13px;background:#fff}
+.faq-list details[open]{background:#eef9fe;border-color:#b6d5e5}
+.faq-list summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 15px;font-weight:600;font-size:15px;cursor:pointer;border-radius:12px;line-height:1.4}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);margin:0 4px 3px 0}
+.faq-list details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.faq-list summary:hover{background:#e8f6fd}
+.faq-list summary:focus-visible{outline:3px solid #126c95;outline-offset:2px}
+.faq-list p{margin:0;padding:0 15px 13px;color:var(--body);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.faq-list p a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:780px){.home-faq{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 1px 34px}.faq-break{display:none}}
