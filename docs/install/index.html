@@ -2,46 +2,26 @@
 
 <html lang="en-GB"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#f6fbfe" name="theme-color"/><meta content="index,follow" name="robots"/><meta content="Mineroam Link install &amp; register guide." name="description"/><meta content="website" property="og:type"/><meta content="Install &amp; register | Mineroam" property="og:title"/><meta content="Mineroam Link install &amp; register guide." property="og:description"/><meta content="https://mineroam.com/assets/mineroam-logo.png" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><link href="https://mineroam.com/docs/install/" rel="canonical"/><link href="../../assets/favicon.png" rel="icon" type="image/png"/><link href="../../assets/site.css" rel="stylesheet"/><link href="../../assets/docs.css?v=2" rel="stylesheet"/><script defer="" src="../../assets/site.js"></script><title>Install &amp; register | Mineroam</title></head><body class="docs-page"><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="container header-inner"><a aria-label="Mineroam home" class="brand" href="../../index.html"><img alt="Mineroam" height="120" src="../../assets/mineroam-logo.webp" width="562"/></a><button aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" data-menu-toggle="" type="button">Menu</button><nav aria-label="Main navigation" class="top-nav" data-nav="" id="site-nav"><a aria-current="page" href="../index.html">Documentation</a><a href="../../rules/index.html">Rules</a><a class="nav-join" href="../../index.html#play">How to join</a></nav></div></header>
-<section class="page-heading"><div class="container"><div class="crumbs"><a href="../../index.html">Mineroam</a><span>/</span><a href="../index.html">Documentation</a><span>/</span><span>Install &amp; register</span></div><h1>Install &amp; register</h1><p>Mineroam Link user guide</p></div></section><main id="main" class="container doc-layout"><aside aria-label="Documentation sections" class="doc-sidebar"><h2>Contents</h2><a href="../index.html">All documentation</a><div class="separate"></div><a class="active" href="index.html">Install &amp; register</a><a href="../bedrock/index.html">Bedrock setup</a><a class="" href="../voting/index.html">Voting rewards</a><a class="" href="../commands/index.html">Commands</a><a class="" href="../troubleshooting/index.html">Troubleshooting</a></aside><article class="doc-content">
-<h2 id="requirements">Before you start</h2>
-<p>Mineroam Link adds your Minecraft server to the Mineroam lobby.</p>
-<ul>
-<li><strong>Standalone server:</strong> Paper 1.20.6 or newer with native transfers. Use Java 21 for Paper 1.20.6 and 1.21.x; follow Paper’s runtime requirements for later releases.</li>
-<li><strong>Proxy network:</strong> Velocity with the 3.3 transfer API or newer. The same <code>MineroamLink.jar</code> supports both platforms. Install Link on the proxy, not on each backend. One proxy is one listing.</li>
-<li>The game address must be publicly reachable. Use a Java client on 1.20.6 or newer for network transfers. The individual destination still needs to accept that client version.</li>
-<li>BungeeCord, Waterfall and Folia aren&rsquo;t supported.</li>
-</ul>
-
+<section class="page-heading"><div class="container"><div class="crumbs"><a href="../../index.html">Mineroam</a><span>/</span><a href="../index.html">Documentation</a><span>/</span><span>Install &amp; register</span></div><h1>Install &amp; register</h1><p>Get your server listed in the Mineroam lobby.</p></div></section><main id="main" class="container doc-layout"><aside aria-label="Documentation sections" class="doc-sidebar"><h2>Contents</h2><a href="../index.html">All documentation</a><div class="separate"></div><a class="active" href="index.html">Install &amp; register</a><a href="../bedrock/index.html">Bedrock setup</a><a class="" href="../voting/index.html">Voting rewards</a><a class="" href="../commands/index.html">Commands</a><a class="" href="../troubleshooting/index.html">Troubleshooting</a></aside><article class="doc-content">
+<h2 id="requirements">What you need</h2>
+<p>Mineroam Link lists your server in the Mineroam lobby. Use Paper 1.20.6 or newer, or Velocity with transfer support (3.3 or newer). The same JAR works on both. Use the Java version required by your server software. BungeeCord, Waterfall and Folia aren’t supported.</p>
 <h2 id="paper-installation">Install on Paper</h2>
-<ol type="1">
-<li><p>Stop the server and put <code>MineroamLink.jar</code> in <code>plugins/</code>.</p></li>
-<li><p>In <code>server.properties</code>, set:</p>
-<pre class="properties"><code>online-mode=true
+<ol><li>Stop your server and put <code>MineroamLink.jar</code> in <code>plugins/</code>.</li><li>Check these settings in <code>server.properties</code>: <pre><code>online-mode=true
 enable-status=true
-accepts-transfers=true</code></pre></li>
-<li><p>Start the server. Check that MineroamLink loads without errors. Its data directory, <code>plugins/MineroamLink/</code>, contains <code>config.yml</code> and the bundled <code>license.txt</code>.</p></li>
-<li><p>Join in game as an operator or with <code>mineroam.link.register</code>, then register below.</p></li>
-</ol>
+accepts-transfers=true</code></pre></li><li>Start the server. Join in game as an operator or with <code>mineroam.link.register</code>.</li></ol>
 <h2 id="velocity-installation">Install on Velocity</h2>
-<ol type="1">
-<li>Stop the proxy and put <code>MineroamLink.jar</code> in the proxy’s <code>plugins/</code> folder.</li>
-<li>In <code>velocity.toml</code>, use <code>online-mode = true</code> at the top level and <code>accepts-transfers = true</code> under <code>[advanced]</code>. Keep your existing secure backend forwarding settings. Do not apply the standalone Paper online-mode instruction to Velocity backends.</li>
-<li>Start the proxy. Link uses <code>config.json</code> and writes <code>license.txt</code> inside its proxy plugin data folder.</li>
-<li>Grant <code>mineroam.link.register</code> on the proxy, join through it and register the proxy’s public game address.</li>
-</ol>
-<h2 id="register-your-server">Register your listing</h2>
-<p>Run this <strong>in game</strong>:</p>
-<pre class="text"><code>/mineroam register &lt;name&gt; &lt;address[:port]&gt;</code></pre>
-<p>For example, <code>/mineroam register MySurvival play.example.com:25570</code>. Names use 1 to 32 letters, numbers, underscores or hyphens and are stored in lowercase. Link defaults to port 25565 if you omit it. Use the actual external game port if your host assigned a different one, even if an SRV record normally lets players omit it. Do not enter an HTTPS URL, a private address or the voting port.</p>
-<p>Run <code>/mineroam status</code> to confirm the connection. If needed, run <code>/mineroam doctor</code> for setup checks. Keep server status enabled so Mineroam can verify your address. By registering, you agree to the <a href="../../rules/">network rules</a>.</p>
+<ol><li>Stop the proxy and put <code>MineroamLink.jar</code> in the proxy’s <code>plugins/</code> folder. Don’t install it on the servers behind the proxy.</li><li>In <code>velocity.toml</code>, check <code>online-mode = true</code> at the top level and <code>accepts-transfers = true</code> under <code>[advanced]</code>. Leave your backend forwarding settings as they are.</li><li>Start the proxy. Give yourself <code>mineroam.link.register</code> on the proxy and join through it.</li></ol>
+<h2 id="register-your-server">Register your server</h2>
+<p>Run this in game. For Velocity, use the proxy’s public address.</p>
+<pre><code>/mineroam register &lt;name&gt; &lt;address[:port]&gt;</code></pre>
+<p>For example: <code>/mineroam register MySurvival play.example.com:25570</code>. Use your public Minecraft address and the port your host assigned. If you leave out the port, Link uses 25565. Names can have up to 32 letters, numbers, underscores or hyphens.</p>
+<p>Run <code>/mineroam status</code> to check you’re connected. When you register, you agree to the <a href="../../rules/">network rules</a>.</p>
 <h2 id="when-registrations-are-paused">If registration is paused</h2>
-<p>Follow the message shown in game. If Mineroam staff give your player account a one-use registration grant, append it to your usual command:</p>
-<pre class="text"><code>/mineroam register &lt;name&gt; &lt;address[:port]&gt; &lt;grant-code&gt;</code></pre>
-<p>Run it from the account the grant was issued to, with your normal local registration permission. A failed check does not consume the grant; a successful registration or claim of a reserved listing uses it once. Codes do not override restrictions or give ongoing permissions. Keep the code private and only enter it on a server you trust.</p>
-<h2 id="bedrock">Optional Bedrock support</h2>
-<p>Once your Java listing is connected, the <a href="../bedrock/index.html">Bedrock setup guide</a> shows how to enable transfers. In most setups, Mineroam finds the address and port automatically.</p>
-<h2 id="network-access">After you connect</h2>
-<p>Link connects out to Mineroam. You do not need another inbound port just for Link; the public game port and any optional Geyser or NuVotifier ports are separate. If Link is blocked from reaching Mineroam, ask your host to check outbound connectivity.</p>
-<p>Use <a href="../commands/">commands and permissions</a> to change your description, select categories or temporarily hide the listing. If Link disconnects, it retries automatically. A listing that stays offline for a year can expire; brief reconnection resets the offline period. Read <a href="../troubleshooting/">troubleshooting</a> before changing registration files. <a href="../voting/">Vote rewards</a> are optional.</p>
+<p>If Mineroam staff give you a grant code, add it to the end of your registration command. Use it from the player account it was issued to and don’t share it.</p>
+<pre><code>/mineroam register &lt;name&gt; &lt;address[:port]&gt; &lt;grant-code&gt;</code></pre>
+<h2 id="bedrock">Add Bedrock or vote rewards</h2>
+<p>Once your Java listing is connected, you can <a href="../bedrock/">enable Bedrock</a> or <a href="../voting/">set up vote rewards</a>. Both are optional.</p>
+<h2 id="network-access">Joining a listed server</h2>
+<p>Java players need Minecraft 1.20.6 or newer for transfers. Your server must also accept the version they’re using. Try joining your listing from the compass in the lobby.</p>
 <div class="doc-pager"><a class="next" href="../bedrock/index.html"><span>NEXT GUIDE →</span><strong>Bedrock setup</strong></a></div></article></main>
 <footer class="footer"><div class="container footer-inner"><span>© 2026 Mineroam · Not affiliated with Mojang Studios or Microsoft.</span><nav aria-label="Footer"><a href="../index.html">Documentation</a><a href="../../rules/index.html">Network rules</a><a href="../../license/index.html">Terms of Use</a></nav></div></footer></body></html>

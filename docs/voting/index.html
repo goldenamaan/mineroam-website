@@ -2,28 +2,22 @@
 
 <html lang="en-GB"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#f6fbfe" name="theme-color"/><meta content="index,follow" name="robots"/><meta content="Mineroam Link voting rewards guide." name="description"/><meta content="website" property="og:type"/><meta content="Voting rewards | Mineroam" property="og:title"/><meta content="Mineroam Link voting rewards guide." property="og:description"/><meta content="https://mineroam.com/assets/mineroam-logo.png" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><link href="https://mineroam.com/docs/voting/" rel="canonical"/><link href="../../assets/favicon.png" rel="icon" type="image/png"/><link href="../../assets/site.css" rel="stylesheet"/><link href="../../assets/docs.css?v=2" rel="stylesheet"/><script defer="" src="../../assets/site.js"></script><title>Voting rewards | Mineroam</title></head><body class="docs-page"><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="container header-inner"><a aria-label="Mineroam home" class="brand" href="../../index.html"><img alt="Mineroam" height="120" src="../../assets/mineroam-logo.webp" width="562"/></a><button aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" data-menu-toggle="" type="button">Menu</button><nav aria-label="Main navigation" class="top-nav" data-nav="" id="site-nav"><a aria-current="page" href="../index.html">Documentation</a><a href="../../rules/index.html">Rules</a><a class="nav-join" href="../../index.html#play">How to join</a></nav></div></header>
-<section class="page-heading"><div class="container"><div class="crumbs"><a href="../../index.html">Mineroam</a><span>/</span><a href="../index.html">Documentation</a><span>/</span><span>Voting rewards</span></div><h1>Voting rewards</h1><p>Mineroam Link user guide</p></div></section><main id="main" class="container doc-layout"><aside aria-label="Documentation sections" class="doc-sidebar"><h2>Contents</h2><a href="../index.html">All documentation</a><div class="separate"></div><a class="" href="../install/index.html">Install &amp; register</a><a href="../bedrock/index.html">Bedrock setup</a><a class="active" href="index.html">Voting rewards</a><a class="" href="../commands/index.html">Commands</a><a class="" href="../troubleshooting/index.html">Troubleshooting</a></aside><article class="doc-content">
-<p>A listing can receive votes without offering rewards. Players vote in the Mineroam lobby. They can vote for more than one listing, but only once per listing every 24 hours. Link does not replace a local <code>/vote</code> command.</p>
-<p>If you want in-game rewards, install NuVotifier and a compatible rewards plugin. NuVotifier receives the vote notification; the rewards plugin decides what, if anything, to give.</p>
-<h2 id="set-up-the-receiving-port-first">Set up the receiving port</h2>
-<ol type="1">
-<li>Allocate a TCP port with your host for NuVotifier. This is separate from your Minecraft game port and your Bedrock port.</li>
-<li>Configure NuVotifier to listen on that allocation. Restart the server or proxy where it runs and check the log for a successful bind.</li>
-<li>Use the public host and external listener port in Link. On a Velocity network, choose where vote handling happens and follow your voting plugins’ forwarding instructions. Link does not set up forwarding to your backends.</li>
-</ol>
-<h2 id="choose-one-authentication-method">Choose an authentication method</h2>
-<p><strong>Use v2 for a new setup.</strong> Paste the value under <code>tokens.Mineroam</code> in NuVotifier’s configuration if you have one, or use <code>tokens.default</code>. Use the actual value, at least 16 characters, and keep it private.</p>
-<p>Use v1 only for a listener configured to allow it. Set <code>protocol</code> to <code>v1</code>, leave <code>token</code> empty and paste the 2048-bit RSA <strong>public</strong> key from <code>rsa/public.key</code> on one line into <code>public-key</code>. Never put the private key in Link.</p>
-<h2 id="paper-example-token-v2">Paper example (v2)</h2>
-<p>In <code>plugins/MineroamLink/config.yml</code>, update the <code>voting</code> section. Replace the example host, port and token with the values for your listener.</p>
+<section class="page-heading"><div class="container"><div class="crumbs"><a href="../../index.html">Mineroam</a><span>/</span><a href="../index.html">Documentation</a><span>/</span><span>Voting rewards</span></div><h1>Voting rewards</h1><p>Give players in-game rewards when they vote for your server.</p></div></section><main id="main" class="container doc-layout"><aside aria-label="Documentation sections" class="doc-sidebar"><h2>Contents</h2><a href="../index.html">All documentation</a><div class="separate"></div><a class="" href="../install/index.html">Install &amp; register</a><a href="../bedrock/index.html">Bedrock setup</a><a class="active" href="index.html">Voting rewards</a><a class="" href="../commands/index.html">Commands</a><a class="" href="../troubleshooting/index.html">Troubleshooting</a></aside><article class="doc-content">
+<p>Players vote in the Mineroam lobby with <code>/vote &lt;server&gt;</code>. They can vote for each server once every 24 hours. You don’t need to set up rewards for votes to count.</p>
+<h2 id="set-up-the-receiving-port-first">Install NuVotifier</h2>
+<ol><li>Install NuVotifier and a compatible rewards plugin on your server or proxy.</li><li>Give NuVotifier its own public TCP port. Don’t use your Minecraft or Bedrock port.</li><li>Restart the server or proxy that runs NuVotifier and check its log to see that it’s listening.</li></ol>
+<h2 id="choose-one-authentication-method">Get your NuVotifier token</h2>
+<p>Use v2 for a new setup. In NuVotifier’s config, copy the value under <code>tokens.Mineroam</code> if you have one, or <code>tokens.default</code>. Use a token at least 16 characters long and keep it private.</p>
+<h2 id="paper-example-token-v2">Paper: edit config.yml</h2>
+<p>In <code>plugins/MineroamLink/config.yml</code>, update the <code>voting</code> section. Replace the example address, port and token with your own.</p>
 <pre class="yaml"><code>voting:
   host: &quot;play.example.com&quot;
   port: 28000
   protocol: v2
   token: &quot;REPLACE_WITH_YOUR_TOKEN&quot;
   public-key: &quot;&quot;</code></pre>
-<h2 id="velocity-example-token-v2">Velocity example (v2)</h2>
-<p>Update the <code>voting</code> object in Link’s <code>config.json</code> on the proxy. Keep any unrelated settings.</p>
+<h2 id="velocity-example-token-v2">Velocity: edit config.json</h2>
+<p>In Link’s <code>config.json</code> on the proxy, update the <code>voting</code> section. Keep the rest of the file as it is.</p>
 <pre class="json"><code>{
   &quot;voting&quot;: {
     &quot;host&quot;: &quot;play.example.com&quot;,
@@ -34,12 +28,11 @@
   }
 }</code></pre>
 <h2 id="apply-and-test">Apply and test</h2>
-<p>With Link connected, run:</p>
-<pre class="text"><code>/mineroam voting reload
-/mineroam voting status
+<pre><code>/mineroam voting reload
 /mineroam voting test YourTestPlayer</code></pre>
-<p>Status confirms saved settings, not reachability. Use a test account you control; the test may grant a real reward, but does not change the listing’s vote total or use a player’s normal vote cooldown. Check NuVotifier and the rewards plugin separately. A v2 acknowledgement means NuVotifier accepted the notification, not that a reward was issued. v1 does not acknowledge receipt. If the reward plugin filters by service name, use <code>Mineroam</code>.</p>
-<h2 id="stop-reward-notifications">Stop sending reward notifications</h2>
-<p>Run <code>/mineroam voting disable</code>. This does not stop players voting for the listing. Link keeps the local configuration, so a later <code>/mineroam voting reload</code> can apply it again. See <a href="../troubleshooting/#voting-connection-refused">voting troubleshooting</a> if a test fails.</p>
+<p>Use an account you control. A test can trigger a reward, but it does not add a public vote. If your rewards plugin asks for a service name, use <code>Mineroam</code>.</p>
+<h2 id="stop-reward-notifications">Turn off rewards</h2>
+<p>Run <code>/mineroam voting disable</code>. Players can still vote for your listing.</p>
+<details><summary>Using an existing v1 setup?</summary><p>If your listener accepts v1, set <code>protocol: v1</code>, leave <code>token</code> empty and paste the RSA public key from <code>rsa/public.key</code> on one line into <code>public-key</code>. Never use the private key.</p></details>
 <div class="doc-pager"><a href="../../docs/install/index.html"><span>← PREVIOUS GUIDE</span><strong>Installation &amp; registration</strong></a><a class="next" href="../../docs/commands/index.html"><span>NEXT GUIDE →</span><strong>Commands &amp; permissions</strong></a></div></article></main>
 <footer class="footer"><div class="container footer-inner"><span>© 2026 Mineroam · Not affiliated with Mojang Studios or Microsoft.</span><nav aria-label="Footer"><a href="../index.html">Documentation</a><a href="../../rules/index.html">Network rules</a><a href="../../license/index.html">Terms of Use</a></nav></div></footer></body></html>
