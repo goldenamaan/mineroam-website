@@ -40,7 +40,9 @@ To list your server, first join Mineroam’s Discord at https://mineroam.com/dis
 
 Register your listing
 
-Once you have your code, run this in game from that same Minecraft account with your local registration permission:
+New registration codes are five digits and expire 24 hours after they’re issued. If yours expires, ask for a replacement in the same Discord ticket.
+
+Run this in game from the same Minecraft account you gave in the ticket, with your local registration permission:
 
     /mineroam register <name> <address[:port]> <grant-code>
 

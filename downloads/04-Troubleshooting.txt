@@ -20,7 +20,7 @@ Check whether your host or firewall is blocking outbound connectivity. Link reco
 
 Get a registration code
 
-To list your server, join Mineroam’s Discord at https://mineroam.com/discord and open a support ticket. Include the Minecraft username you’ll register from and your public server address, including its port if it isn’t 25565. Use the code in your registration command from that same Minecraft account. It is private, one-use and does not override bans, suspensions or local permissions. See https://mineroam.com/docs/install/#register-your-server.
+To list your server, join Mineroam’s Discord at https://mineroam.com/discord and open a support ticket. Include the Minecraft username you’ll register from and your public server address, including its port if it isn’t 25565. New codes are five digits and valid for 24 hours. If yours expires, ask for a replacement in the same Discord ticket. Use the code once from the same Minecraft account you gave in the ticket. Keep it private. It does not override bans, suspensions or local permissions. See https://mineroam.com/docs/install/#register-your-server.
 
 Name taken, locked or wrong address
 
