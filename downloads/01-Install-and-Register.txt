@@ -46,7 +46,7 @@ Run /mineroam status to confirm the connection. If needed, run /mineroam doctor 
 
 If registration is paused
 
-Follow the message shown in game. If Mineroam staff give your player account a one-use registration grant, append it to your usual command:
+Join Mineroam’s Discord at https://mineroam.com/discord and open a support ticket to request a grant code. If staff issue you a one-use code, append it to your usual command:
 
     /mineroam register <name> <address[:port]> <grant-code>
 
