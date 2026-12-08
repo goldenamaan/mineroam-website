@@ -11,15 +11,13 @@ enable-status=true
 accepts-transfers=true</code></pre></li><li>Start the server. Join in game as an operator or with <code>mineroam.link.register</code>.</li></ol>
 <h2 id="velocity-installation">Install on Velocity</h2>
 <ol><li>Stop the proxy and put <code>MineroamLink.jar</code> in the proxy’s <code>plugins/</code> folder. Don’t install it on the servers behind the proxy.</li><li>In <code>velocity.toml</code>, check <code>online-mode = true</code> at the top level and <code>accepts-transfers = true</code> under <code>[advanced]</code>. Leave your backend forwarding settings as they are.</li><li>Start the proxy. Give yourself <code>mineroam.link.register</code> on the proxy and join through it.</li></ol>
+<span id="when-registrations-are-paused"></span><h2 id="get-a-registration-code">Get a registration code</h2>
+<p>To list your server, first join <a href="https://mineroam.com/discord">Mineroam’s Discord</a> and open a support ticket. Include the Minecraft username you’ll register from and your server’s public address, including its port if it isn’t 25565.</p>
 <h2 id="register-your-server">Register your server</h2>
-<p>Run this in game. For Velocity, use the proxy’s public address.</p>
-<pre><code>/mineroam register &lt;name&gt; &lt;address[:port]&gt;</code></pre>
-<p>For example: <code>/mineroam register MySurvival play.example.com:25570</code>. Use your public Minecraft address and the port your host assigned. If you leave out the port, Link uses 25565. Names can have up to 32 letters, numbers, underscores or hyphens.</p>
-<p>Run <code>/mineroam status</code> to check you’re connected. When you register, you agree to the <a href="../../rules/">network rules</a>.</p>
-<h2 id="when-registrations-are-paused">If registration is paused</h2>
-<p>Join <a href="https://mineroam.com/discord">Mineroam’s Discord</a> and open a support ticket to request a grant code. In the ticket, include the Minecraft username you’ll register from and your server’s public address, including its port if it isn’t 25565.</p>
-<p>If staff give you a code, run the command below from that same Minecraft account. The code can be used for one successful registration. Keep it private.</p>
+<p>Once you have your code, run this in game from the same Minecraft account. The code can be used for one successful registration. Keep it private.</p>
 <pre><code>/mineroam register &lt;name&gt; &lt;address[:port]&gt; &lt;grant-code&gt;</code></pre>
+<p>Use your public Minecraft address and the port your host assigned, for example <code>play.example.com:25570</code>. If you leave out the port, Link uses 25565. Names can have up to 32 letters, numbers, underscores or hyphens.</p>
+<p>Run <code>/mineroam status</code> to check you’re connected. When you register, you agree to the <a href="../../rules/">network rules</a>.</p>
 <h2 id="bedrock">Add Bedrock or vote rewards</h2>
 <p>Once your Java listing is connected, you can <a href="../bedrock/">enable Bedrock</a> or <a href="../voting/">set up vote rewards</a>. Both are optional.</p>
 <h2 id="network-access">Joining a listed server</h2>

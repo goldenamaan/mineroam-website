@@ -41,7 +41,7 @@ Manage your listing
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Command                                                                      What it does
   ---------------------------------------------------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------
-  /mineroam register <name> <address[:port]> [grant-code]                      Register from in game. Use a grant only when Mineroam staff have issued one.
+  /mineroam register <name> <address[:port]> <grant-code>                      Register in game with your one-time code. Get a code at https://mineroam.com/docs/install/#get-a-registration-code.
 
   /mineroam reregister <name> <address[:port]> [grant-code]                    Recover an eligible registration from in game when the status tells you to. It does not override bans or suspensions.
 

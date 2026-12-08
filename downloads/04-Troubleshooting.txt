@@ -18,9 +18,9 @@ Disconnected or Mineroam unavailable
 
 Check whether your host or firewall is blocking outbound connectivity. Link reconnects automatically; an outage does not require registration again. If it persists, report the exact status and a redacted console excerpt.
 
-Registration paused
+Get a registration code
 
-Join Mineroam’s Discord at https://mineroam.com/discord and open a support ticket to request a grant code. Include your Minecraft username and public server address. If staff issue a code for your account, append it to the register command and run it from that same Minecraft account. It is private, one-use and does not override bans, suspensions or local permissions. See registration grants.
+To list your server, join Mineroam’s Discord at https://mineroam.com/discord and open a support ticket. Include the Minecraft username you’ll register from and your public server address, including its port if it isn’t 25565. Use the code in your registration command from that same Minecraft account. It is private, one-use and does not override bans, suspensions or local permissions. See https://mineroam.com/docs/install/#register-your-server.
 
 Name taken, locked or wrong address
 
