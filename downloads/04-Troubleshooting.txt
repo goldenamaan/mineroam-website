@@ -20,7 +20,7 @@ Check whether your host or firewall is blocking outbound connectivity. Link reco
 
 Registration paused
 
-Join Mineroam’s Discord at https://mineroam.com/discord and open a support ticket to request a grant code. If staff issue a code for your account, append it to the register command. It is private, one-use and does not override bans, suspensions or local permissions. See registration grants.
+Join Mineroam’s Discord at https://mineroam.com/discord and open a support ticket to request a grant code. Include your Minecraft username and public server address. If staff issue a code for your account, append it to the register command and run it from that same Minecraft account. It is private, one-use and does not override bans, suspensions or local permissions. See registration grants.
 
 Name taken, locked or wrong address
 
