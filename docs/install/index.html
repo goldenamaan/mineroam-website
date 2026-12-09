@@ -4,12 +4,12 @@
 <header class="header"><div class="container header-inner"><a aria-label="Mineroam home" class="brand" href="../../index.html"><img alt="Mineroam" height="120" src="../../assets/mineroam-logo.webp" width="562"/></a><button aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" data-menu-toggle="" type="button">Menu</button><nav aria-label="Main navigation" class="top-nav" data-nav="" id="site-nav"><a aria-current="page" href="../index.html">Documentation</a><a href="../../rules/index.html">Rules</a><a class="nav-join" href="../../index.html#play">How to join</a></nav></div></header>
 <section class="page-heading"><div class="container"><div class="crumbs"><a href="../../index.html">Mineroam</a><span>/</span><a href="../index.html">Documentation</a><span>/</span><span>Install &amp; register</span></div><h1>Install &amp; register</h1><p>Get your server listed in the Mineroam lobby.</p></div></section><main id="main" class="container doc-layout"><aside aria-label="Documentation sections" class="doc-sidebar"><h2>Contents</h2><a href="../index.html">All documentation</a><div class="separate"></div><a class="active" href="index.html">Install &amp; register</a><a href="../bedrock/index.html">Bedrock setup</a><a class="" href="../voting/index.html">Voting rewards</a><a class="" href="../commands/index.html">Commands</a><a class="" href="../troubleshooting/index.html">Troubleshooting</a></aside><article class="doc-content">
 <h2 id="download">Download Mineroam Link</h2>
-<p><a href="../../downloads/MineroamLink-2.3.8.jar" download>Download Mineroam Link 2.3.8 (.jar)</a></p>
+<p><a href="../../downloads/MineroamLink-2.3.9.jar" download>Download Mineroam Link 2.3.9 (.jar)</a></p>
 <p>The same JAR works on Paper and Velocity. You don’t need a separate download for each Minecraft version. See the <a href="../../license/">Terms of Use</a>.</p>
-<details><summary>Download checksum (SHA-256)</summary><pre><code>a574836eb457ff959c126b9e55defb570e065b0206af2227b5646b61c1525438</code></pre></details>
+<details><summary>Download checksum (SHA-256)</summary><pre><code>f7ac4233ab96bb15482365386b00b4cf67330c78c532867c0397a092b247501a</code></pre></details>
 <h2 id="requirements">Which version should I use?</h2>
 <ul>
-<li><strong>Paper:</strong> Use Link 2.3.8 on Minecraft 1.20.6 to 26.3. Paper 26.4 is experimental: Link passed startup and basic command checks, but we don’t recommend it for a live server yet.</li>
+<li><strong>Paper:</strong> Use Link 2.3.9 on Minecraft 1.20.6 to 26.3. Paper 26.4 is experimental: Link passed startup and basic command checks, but we don’t recommend it for a live server yet.</li>
 <li><strong>Velocity:</strong> Use the same JAR on a current stable Velocity release with transfer support (3.3 or later). Install Link on the proxy only.</li>
 <li><strong>Java runtime:</strong> Follow <a href="https://docs.papermc.io/paper/getting-started/#requirements">Paper’s Java requirements</a> or <a href="https://docs.papermc.io/velocity/getting-started/#installing-java">Velocity’s Java requirements</a> for your build. Paper recommends Java 21 for 1.20.6 to 1.21.11 and Java 25 for 26.x.</li>
 </ul>
@@ -17,11 +17,11 @@
 <h3 id="link-data">What Link shares with Mineroam</h3>
 <p>When you link your server, Mineroam receives your listing details and the names and Minecraft account IDs of online players so the network can show who’s online and support player discovery. Mineroam network messages and reports are sent to Mineroam when players use those features. Tell your players before linking your server. For questions about this data, <a href="https://mineroam.com/discord">open a support ticket</a>.</p>
 <h2 id="paper-installation">Install on Paper</h2>
-<ol><li>Stop your server and put <code>MineroamLink-2.3.8.jar</code> in <code>plugins/</code>.</li><li>Check these settings in <code>server.properties</code>: <pre><code>online-mode=true
+<ol><li>Stop your server and put <code>MineroamLink-2.3.9.jar</code> in <code>plugins/</code>.</li><li>Check these settings in <code>server.properties</code>: <pre><code>online-mode=true
 enable-status=true
 accepts-transfers=true</code></pre></li><li>Start the server. Join in game as an operator or with <code>mineroam.link.register</code>.</li></ol>
 <h2 id="velocity-installation">Install on Velocity</h2>
-<ol><li>Stop the proxy and put <code>MineroamLink-2.3.8.jar</code> in the proxy’s <code>plugins/</code> folder. Don’t install it on the servers behind the proxy.</li><li>In <code>velocity.toml</code>, check <code>online-mode = true</code> at the top level and <code>accepts-transfers = true</code> under <code>[advanced]</code>. Leave your backend forwarding settings as they are.</li><li>Start the proxy. Give yourself <code>mineroam.link.register</code> on the proxy and join through it.</li></ol>
+<ol><li>Stop the proxy and put <code>MineroamLink-2.3.9.jar</code> in the proxy’s <code>plugins/</code> folder. Don’t install it on the servers behind the proxy.</li><li>In <code>velocity.toml</code>, check <code>online-mode = true</code> at the top level and <code>accepts-transfers = true</code> under <code>[advanced]</code>. Leave your backend forwarding settings as they are.</li><li>Start the proxy. Give yourself <code>mineroam.link.register</code> on the proxy and join through it.</li></ol>
 <span id="when-registrations-are-paused"></span><h2 id="get-a-registration-code">Get a registration code</h2>
 <p>To list your server, first join <a href="https://mineroam.com/discord">Mineroam’s Discord</a> and open a support ticket. Include the Minecraft username you’ll register from and your server’s public address, including its port if it isn’t 25565.</p>
 <h2 id="register-your-server">Register your server</h2>
@@ -29,6 +29,7 @@ accepts-transfers=true</code></pre></li><li>Start the server. Join in game as an
 <pre><code>/mineroam register &lt;name&gt; &lt;address[:port]&gt; &lt;grant-code&gt;</code></pre>
 <p>Use your public Minecraft address and the port your host assigned, for example <code>play.example.com:25570</code>. If you leave out the port, Link uses 25565. Names can have up to 32 letters, numbers, underscores or hyphens.</p>
 <p>Run <code>/mineroam status</code> to check you’re connected. When you register, you agree to the <a href="../../rules/">network rules</a>.</p>
+<p>Link tells you in chat when it’s checking registration and when you’re connected. If you try without a required code, it shows where to request one and what to type next. You don’t need to run another command for those replies. If you need to troubleshoot afterwards, run <code>/mineroam doctor</code>.</p>
 <h2 id="bedrock">Add Bedrock or vote rewards</h2>
 <p>Once your Java listing is connected, you can <a href="../bedrock/">enable Bedrock</a> or <a href="../voting/">set up vote rewards</a>. Both are optional.</p>
 <h2 id="network-access">Joining a listed server</h2>
